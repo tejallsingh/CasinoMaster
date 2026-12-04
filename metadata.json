@@ -1,0 +1,6 @@
+{
+  "name": "CHROME MIRAGE",
+  "description": "A futuristic luxury skill-based arcade, interactive mascot experience, and multi-era digital universe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+:root {
+  --cm-bg: #060609;
+  --cm-surface: #101016;
+  --cm-surface-elevated: #181822;
+  --cm-border: rgba(226, 230, 238, 0.14);
+  --cm-border-strong: rgba(212, 175, 55, 0.35);
+  --cm-text: #f5f5fa;
+  --cm-text-muted: #9ca3af;
+  --cm-silver: #dde2ea;
+  --cm-red: #dc2626;
+  --cm-crimson: #e11d48;
+  --cm-gold: #d4af37;
+  --cm-gold-bright: #f5c451;
+  --cm-purple: #8b5cf6;
+  --cm-purple-deep: #4c1d95;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--cm-bg);
+    color: var(--cm-text);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--cm-bg);
+  }
+}
+
+/* =========================================================
+   CHROME MIRAGE — MATERIAL & TYPOGRAPHY SYSTEM
+   ========================================================= */
+
+.font-display-serif {
+  font-family: var(--font-display);
+}
+
+.font-ui-sans {
+  font-family: var(--font-sans);
+}
+
+.font-tech-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.chrome-wordmark {
+  background: linear-gradient(
+    125deg,
+    #ffffff 0%,
+    #e2e6ee 22%,
+    #f5c451 44%,
+    #e11d48 64%,
+    #a855f7 82%,
+    #f5f5fa 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: chrome-shimmer 10s linear infinite;
+}
+
+.liquid-chrome-panel {
+  background: linear-gradient(145deg, rgba(24, 24, 34, 0.88), rgba(10, 10, 15, 0.94));
+  border: 1px solid rgba(226, 230, 238, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 60px -20px rgba(0, 0, 0, 0.85);
+}
+
+.chrome-cta-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #161620 0%, #09090d 100%);
+  border: 1px solid rgba(226, 230, 238, 0.32);
+  box-shadow:
+    0 0 28px -8px rgba(225, 29, 72, 0.45),
+    0 0 36px -12px rgba(139, 92, 246, 0.45),
+    inset 0 1px 0 rgba(245, 196, 81, 0.35);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.chrome-cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(245, 196, 81, 0.22) 45%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(168, 85, 247, 0.2) 55%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.chrome-cta-btn:hover::before {
+  transform: translateX(120%);
+}
+
+.chrome-cta-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 196, 81, 0.72);
+  box-shadow:
+    0 0 36px -6px rgba(225, 29, 72, 0.65),
+    0 0 44px -10px rgba(168, 85, 247, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Subtle film grain */
+.ambient-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* =========================================================
+   TIME MACHINE ERAS — CENTRALIZED ROOT TRANSFORMATIONS
+   ========================================================= */
+
+/* ERA 4: NOW (Default Liquid Chrome Luxury) */
+.era-now {
+  --era-radius: 1rem;
+  --era-card-bg: linear-gradient(145deg, rgba(22, 22, 30, 0.86), rgba(10, 10, 14, 0.94));
+  --era-border: rgba(226, 230, 238, 0.14);
+}
+
+/* ERA 1: 1999 (Retro Netscape / Pixel VGA Desktop) */
+.era-1999 {
+  --cm-bg: #120c1a;
+  --cm-surface: #1e1828;
+  --cm-surface-elevated: #2a2138;
+  --cm-text: #f3f0ff;
+  --cm-text-muted: #c4b5fd;
+  --font-display: 'JetBrains Mono', monospace;
+  --font-sans: 'JetBrains Mono', monospace;
+  background-color: #120c1a !important;
+  background-image:
+    linear-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 38, 38, 0.06) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+.era-1999 .cm-card,
+.era-1999 .liquid-chrome-panel {
+  border-radius: 0px !important;
+  background: #21192e !important;
+  border: 2px solid #c0c0c0 !important;
+  box-shadow: inset 2px 2px 0 #f5c451, inset -2px -2px 0 #5b21b6, 4px 4px 0 #000000 !important;
+}
+
+.era-1999 .cm-nav-shell {
+  border-radius: 0px !important;
+  background: #241933 !important;
+  border: 2px outset #d4af37 !important;
+  box-shadow: 4px 4px 0 #000 !important;
+}
+
+.era-1999 button,
+.era-1999 .chrome-cta-btn {
+  border-radius: 0px !important;
+  border: 2px outset #e2e6ee !important;
+  box-shadow: 2px 2px 0 #000 !important;
+}
+
+.era-1999 .font-display-serif {
+  font-family: 'JetBrains Mono', monospace !important;
+  letter-spacing: -0.02em;
+  text-shadow: 3px 3px 0 #991b1b, -1px -1px 0 #7c3aed;
+}
+
+/* ERA 2: 2010 (Glossy Web 2.0 Aqua / Gel Chrome) */
+.era-2010 {
+  --cm-bg: #140f1d;
+  --cm-surface: #221933;
+  --cm-surface-elevated: #2e2144;
+  background: radial-gradient(circle at top, #3b1742 0%, #140b24 55%, #0b0812 100%) !important;
+}
+
+.era-2010 .cm-card,
+.era-2010 .liquid-chrome-panel {
+  border-radius: 1.5rem !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(36, 24, 52, 0.85) 48%, rgba(16, 10, 24, 0.95) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.45),
+    0 14px 34px rgba(0, 0, 0, 0.55) !important;
+}
+
+.era-2010 .cm-nav-shell {
+  border-radius: 9999px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(45, 20, 58, 0.88) 52%, rgba(20, 10, 30, 0.96) 100%) !important;
+  border: 1px solid rgba(245, 196, 81, 0.5) !important;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.65), 0 10px 28px rgba(0, 0, 0, 0.6) !important;
+}
+
+.era-2010 button,
+.era-2010 .chrome-cta-btn {
+  border-radius: 9999px !important;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45), 0 6px 16px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* ERA 3: 2077 (Hyper-Cybernetic Holographic Monolith) */
+.era-2077 {
+  --cm-bg: #040308;
+  --cm-surface: #0b0816;
+  background:
+    linear-gradient(180deg, rgba(139, 92, 246, 0.08) 0%, transparent 45%),
+    repeating-linear-gradient(0deg, rgba(225, 29, 72, 0.03) 0px, rgba(225, 29, 72, 0.03) 1px, transparent 1px, transparent 4px),
+    #040308 !important;
+}
+
+.era-2077 .cm-card,
+.era-2077 .liquid-chrome-panel {
+  border-radius: 0.25rem !important;
+  background: linear-gradient(135deg, rgba(18, 10, 32, 0.92), rgba(8, 5, 14, 0.96)) !important;
+  border: 1px solid rgba(225, 29, 72, 0.48) !important;
+  box-shadow:
+    0 0 24px -8px rgba(168, 85, 247, 0.55),
+    inset 0 0 20px rgba(212, 175, 55, 0.06) !important;
+}
+
+.era-2077 .cm-nav-shell {
+  border-radius: 0.35rem !important;
+  background: rgba(8, 5, 16, 0.9) !important;
+  border: 1px solid rgba(245, 196, 81, 0.45) !important;
+  box-shadow: 0 0 24px rgba(225, 29, 72, 0.35) !important;
+}
+
+/* =========================================================
+   KEYFRAMES & HOSTILE TAKEOVER CHOREOGRAPHY
+   ========================================================= */
+
+@keyframes chrome-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float-sphere {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6px, -14px, 0) scale(1.03); }
+}
+
+@keyframes blink-retro {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.2; }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-float-sphere {
+  animation: float-sphere 7s ease-in-out infinite;
+}
+
+.animate-blink-retro {
+  animation: blink-retro 1s steps(1, end) infinite;
+}
+
+/* Takeover 5-second element fractures (supports reverse restoration!) */
+@keyframes takeover-element-1 {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); filter: none; }
+  20% { transform: translate3d(-6px, 2px, 0) rotate(-1.5deg); filter: hue-rotate(20deg); }
+  45% { transform: translate3d(8px, -4px, 0) rotate(2deg) skewX(-3deg); filter: contrast(1.4); }
+  75% { transform: translate3d(-10px, 14px, 0) rotate(-3deg); opacity: 0.85; }
+  100% { transform: translate3d(0, -140px, 0) rotate(-4deg); opacity: 0.2; }
+}
+
+@keyframes takeover-element-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); filter: none; }
+  25% { transform: translate3d(8px, -3px, 0) rotate(1.5deg); filter: saturate(1.8); }
+  55% { transform: translate3d(-12px, 6px, 0) rotate(-2.5deg) scale(0.98); }
+  80% { transform: translate3d(16px, 20px, 0) rotate(4deg) scale(0.95); opacity: 0.65; }
+  100% { transform: translate3d(-30px, 60px, 0) rotate(6deg) scale(0.92); opacity: 0.15; }
+}
+
+@keyframes takeover-element-3 {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  20% { transform: translate3d(5px, -6px, 0) rotate(2deg); }
+  50% { transform: translate3d(-8px, 10px, 0) rotate(-4deg); }
+  100% { transform: translate3d(90px, -40px, 0) rotate(12deg); opacity: 0.1; }
+}
+
+@keyframes takeover-element-4 {
+  0% { transform: translate3d(0, 0, 0) skewX(0deg); }
+  30% { transform: translate3d(-6px, 4px, 0) skewX(6deg); }
+  65% { transform: translate3d(10px, -8px, 0) skewX(-8deg); }
+  100% { transform: translate3d(-60px, 90px, 0) rotate(-8deg); opacity: 0.15; }
+}
+
+.takeover-active-1 {
+  animation: takeover-element-1 4.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.takeover-active-2 {
+  animation: takeover-element-2 4.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.takeover-active-3 {
+  animation: takeover-element-3 4.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.takeover-active-4 {
+  animation: takeover-element-4 4.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.takeover-reverse-1 {
+  animation: takeover-element-1 1.6s cubic-bezier(0.16, 1, 0.3, 1) reverse forwards;
+}
+.takeover-reverse-2 {
+  animation: takeover-element-2 1.6s cubic-bezier(0.16, 1, 0.3, 1) reverse forwards;
+}
+.takeover-reverse-3 {
+  animation: takeover-element-3 1.6s cubic-bezier(0.16, 1, 0.3, 1) reverse forwards;
+}
+.takeover-reverse-4 {
+  animation: takeover-element-4 1.6s cubic-bezier(0.16, 1, 0.3, 1) reverse forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-sphere,
+  .chrome-wordmark,
+  .animate-blink-retro {
+    animation: none !important;
+  }
+}
+
+.reduced-motion .animate-float-slow,
+.reduced-motion .animate-float-sphere,
+.reduced-motion .chrome-wordmark,
+.reduced-motion .animate-blink-retro {
+  animation: none !important;
+}

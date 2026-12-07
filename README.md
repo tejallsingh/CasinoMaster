@@ -1,5 +1,6 @@
-CHROME MIRAGE
-"Reality is just another interface."
+CASINO MASTER
+
+
 CHROME MIRAGE is a futuristic, luxury skill-based interactive arcade and multi-era web experience built with React, TypeScript, Vite, and Tailwind CSS. Styled in obsidian black, liquid chrome silver, crimson red, sovereign gold, and royal purple, it combines playable reflex and logic trials, an expressive interactive mascot (ORBIT), a corporate interview showdown, a four-era interface time machine, live-decoded feedback archives, and dynamic site-wide interactive events.
 Disclaimer: CHROME MIRAGE is a 100% fictional, skill-based arcade. All scores and points are non-monetary prestige telemetry—there is no real-money wagering, gambling, deposits, or cash prizes.
 Key Features
@@ -101,19 +102,3 @@ Prerequisites
 Node.js 18+ and npm
 Installation & Local Development
 Bash
-# 1. Install dependencies
-npm install
-
-# 2. Start the development server (runs on http://localhost:3000)
-npm run dev
-Available Scripts
-Command	Description
-npm run dev	Starts Vite development server on port 3000
-npm run build	Builds the production bundle into dist/
-npm run preview	Previews the production build locally
-npm run lint	Runs TypeScript type checking (tsc --noEmit)
-npm run clean	Removes build artifacts (dist/)
-Interactive Easter Eggs & Tips
-Secret Takeover Rescue: When Nebula Corp hijacks the screen, type MIRAGE directly on your keyboard or click the 4-point star embedded in the top-left Nebula Corp emblem 3 times.
-Inspect Raw Ledger Payloads: Visit the Feedback tab and click Inspect Raw Encoded Data to compare the original Roman numerals, Unix timestamps, Base64 headers, and backwards text against the decoded output.
-Replay Any Event: Open Settings (gear icon in the top navigation bar) or Profile at any time to re-test The Bouncer gate or replay the Hostile Takeover.
